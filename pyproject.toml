@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-arxiv-analyzer"
+version = "0.1.0"
+description = "MCP Server for searching arXiv and analyzing research papers with layout-aware parsing and LLMs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=1.0.0",
+    "arxiv>=2.1.0",
+    "pymupdf>=1.24.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "black>=24.0.0",
+]
+
+[project.scripts]
+mcp-arxiv-analyzer = "mcp_arxiv_analyzer.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_arxiv_analyzer"]
